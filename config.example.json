@@ -1,6 +1,4 @@
 {
-  "booking_url": "https://ticket.cineplexbd.com/home",
-  "user_data_dir": "./cineplex_profile",
   "movie_title": "Avengers: Doomsday",
   "branch": "Bashundhara Shopping Mall",
   "date_text": "18 Dec",
@@ -10,5 +8,8 @@
   "poll_interval_sec": 30,
   "cloudflare_wait_timeout_sec": 45,
   "seat_available_selector": "[data-seat-status='available'], .seat.available",
-  "seat_id_attribute": "data-seat-id"
+  "seat_id_attribute": "data-seat-id",
+  "login_url": "https://starcineplex.com/sign-up?returnTo=%2Ftickets",
+  "booking_url": "https://starcineplex.com/tickets",
+  "user_data_dir": "./cineplex_profile"
 }

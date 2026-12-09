@@ -229,14 +229,17 @@ async def run_booking_agent(
         try:
             page = context.pages[0] if context.pages else await context.new_page()
             if login_only:
-                await page.goto(config["booking_url"], wait_until="domcontentloaded")
-                await wait_if_cloudflare_challenged(
-                    page, timeout_sec=config.get("cloudflare_wait_timeout_sec", 45)
+                await page.goto(
+                    config["login_url"],
+                    wait_until="domcontentloaded"
                 )
-                print(
-                    "\n[PRE-WARM LOGIN] Sign into your Star Cineplex account in the opened "
-                    "browser window, then close the browser to save your session.\n"
-                )
+
+                print("\n[MANUAL LOGIN]")
+                print("1. Complete Cloudflare verification if prompted.")
+                print("2. Log in or register normally.")
+                print("3. Wait until the site redirects to /tickets.")
+                print("4. Close the browser after confirming login.")
+
                 await _wait_until_closed(context)
                 return []
 

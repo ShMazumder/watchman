@@ -11,7 +11,12 @@ DEFAULT_SEAT_SELECTOR = "[data-seat-status='available'], .seat.available"
 DEFAULT_SEAT_ID_ATTR = "data-seat-id"
 
 DEFAULT_CONFIG: dict[str, Any] = {
-    "booking_url": DEFAULT_BOOKING_URL,
+     "login_url": (
+        "https://starcineplex.com/sign-up?returnTo=%2Ftickets"
+    ),
+    "booking_url": "https://starcineplex.com/tickets",
+    "user_data_dir": "./cineplex_profile",
+    # "booking_url": DEFAULT_BOOKING_URL,
     "user_data_dir": DEFAULT_USER_DATA_DIR,
     "movie_title": "Avengers: Doomsday",
     "branch": "Bashundhara Shopping Mall",
