@@ -19,7 +19,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "showtime": "07:00 PM",
     "seat_count": 2,
     "preferred_rows": ["H", "G", "I", "F"],
-    "poll_interval_sec": 15,
+    "poll_interval_sec": 30,
+    "cloudflare_wait_timeout_sec": 45,
     "seat_available_selector": DEFAULT_SEAT_SELECTOR,
     "seat_id_attribute": DEFAULT_SEAT_ID_ATTR,
     "telegram_bot_token": "",
@@ -94,11 +95,14 @@ def load_config(
 
     config["seat_count"] = int(config["seat_count"])
     config["poll_interval_sec"] = float(config["poll_interval_sec"])
+    config["cloudflare_wait_timeout_sec"] = float(config["cloudflare_wait_timeout_sec"])
     config["preferred_rows"] = [str(r).strip().upper() for r in config["preferred_rows"] if str(r).strip()]
 
     if config["seat_count"] < 1:
         raise ValueError("seat_count must be at least 1.")
     if config["poll_interval_sec"] <= 0:
         raise ValueError("poll_interval_sec must be greater than 0.")
+    if config["cloudflare_wait_timeout_sec"] <= 0:
+        raise ValueError("cloudflare_wait_timeout_sec must be greater than 0.")
 
     return config

@@ -179,3 +179,63 @@ def test_execute_alert_only_flow_alerts_without_clicking_or_selecting_seats(monk
             "status": "MOVIE LIVE — BOOK IN BROWSER",
         }
     ]
+
+
+class _FakeBodyLocator:
+    def __init__(self, messages: list[str]) -> None:
+        self.messages = messages
+        self.calls = 0
+
+    async def inner_text(self, timeout: int = 2000) -> str:
+        index = min(self.calls, len(self.messages) - 1)
+        self.calls += 1
+        return self.messages[index]
+
+
+class _FakeIframeLocator:
+    async def count(self) -> int:
+        return 0
+
+
+class _FakeChallengePage:
+    def __init__(self, messages: list[str]) -> None:
+        self.body = _FakeBodyLocator(messages)
+
+    def locator(self, selector: str):
+        if selector == "body":
+            return self.body
+        return _FakeIframeLocator()
+
+
+def test_wait_if_cloudflare_challenged_waits_until_verification_clears() -> None:
+    page = _FakeChallengePage(["Just a moment...", "Welcome"])
+
+    asyncio.run(
+        agent.wait_if_cloudflare_challenged(
+            page, timeout_sec=1, poll_interval_sec=0.001, prompt_after_sec=0.5
+        )
+    )
+
+    assert page.body.calls >= 2
+
+
+def test_wait_if_cloudflare_challenged_times_out_without_reloading() -> None:
+    page = _FakeChallengePage(["Just a moment..."])
+
+    import pytest
+
+    with pytest.raises(agent.CloudflareChallengeTimeout):
+        asyncio.run(
+            agent.wait_if_cloudflare_challenged(
+                page, timeout_sec=0.01, poll_interval_sec=0.001, prompt_after_sec=0.005
+            )
+        )
+
+
+def test_cloudflare_hard_block_is_not_treated_as_a_retryable_challenge() -> None:
+    page = _FakeChallengePage(["Error 1020: You have been blocked"])
+
+    import pytest
+
+    with pytest.raises(agent.CloudflareAccessBlocked):
+        asyncio.run(agent.wait_if_cloudflare_challenged(page))

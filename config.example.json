@@ -7,7 +7,8 @@
   "showtime": "07:00 PM",
   "seat_count": 2,
   "preferred_rows": ["H", "G", "I", "F"],
-  "poll_interval_sec": 15,
+  "poll_interval_sec": 30,
+  "cloudflare_wait_timeout_sec": 45,
   "seat_available_selector": "[data-seat-status='available'], .seat.available",
   "seat_id_attribute": "data-seat-id"
 }
